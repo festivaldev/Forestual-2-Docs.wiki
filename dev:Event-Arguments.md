@@ -61,7 +61,7 @@ public void OnEnable() {
 public delegate void OnConsoleInputReceived(string input);
 
 public void ConsoleInputReceived(string input) {
-    if (input.StartsWith("/demo ") {
+    if (CommandParser.IsMatch(input, "demo .+", this)) {
         var Id = input.Remove(0, 6);
         var Packet = new EventArguments("ml.festival.demo.request");
         ExtensionPool.Server.SendPacketTo(Id, Packet.ToClient());
