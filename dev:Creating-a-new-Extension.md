@@ -29,48 +29,6 @@ namespace YourExtension
 #### 3. Implementing the Basic Extension Structure
 At this point in time, your compiler should show some errors because the `IExtension` interface isn't fully implemented. Your extension is missing what we call the __Basic Extension Structure (BES)__.
 The easiest method to add the BES is to implement the `IExtension` automatically and many IDEs support this feature.  
-However, if you're not able to add the BES automatically you can use the following template:  
->We try keeping this template up to date but errors might occur anyways.  
+However, if you're not able to add the BES automatically you can use the [[BES template|dev:Basic Extension Structure]].
+>We try keeping the template up to date but errors might occur anyways.  
 >Usually your IDE should show which functions/fields are still missing.
-
-```csharp
-public string Author { get; }
-public bool ClientInstance { get; }
-public string CompatibleForestualVersion { get; } = "Any";
-public string Description { get; }
-public bool Disabled { get; set; }
-private List<Listener> ServerListeners_ = new List<Listener>();
-public IEnumerable<Listener> ServerListeners => ServerListeners_;
-private List<Listener> ClientListeners_ = new List<Listener>();
-public IEnumerable<Listener> ClientListeners => ClientListeners_;
-public string Name { get; }
-public string Namespace { get; }
-public bool StorageNeeded { get; } = false;
-public string StoragePath { get; set; }
-public string Path { get; set; }
-
-public F2Core.Compatibility.Version Version { get; } = new F2Core.Compatibility.Version {
-    Major = 1,
-    Minor = 0,
-    Patch = 0,
-    Suffix = VersioningProfiler.Suffixes.none,
-    Commit = "",
-    ReleaseDate = "17w5",
-    SupportedVersion = VersioningProfiler.Lowest.ToMediumString()
-};
-
-public void RegisterServerListener(Delegate @delegate, Event @event) {
-    ServerListeners_.Add(new Listener(@event, @delegate, this.Namespace));
-}
-
-public void RegisterClientListener(Delegate @delegate, Event @event) {
-    ClientListeners_.Add(new Listener(@event, @delegate, this.Namespace));
-}
-
-public void OnEnable() { }
-
-public void OnRun() { }
-
-public void OnDisable() { }
-```
->Note: The functions `RegisterServerListener()` and `RegisterClientListener()` are optional.
