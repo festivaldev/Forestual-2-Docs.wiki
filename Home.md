@@ -9,7 +9,6 @@ Each topic has it's own table of contents. Use these links to jump to a topic.
 - [[Extension Development|dev:Table Of Contents]]  
 - [[Contributing|cnt:Table Of Contents]]  
 - [[Fixes|fix:Table Of Contents]]  
-- [[Frequently Asked Questions|faq:Table Of Contents]]  
 - [[Special|spl:Table Of Contents]]  
 
 ***
@@ -23,5 +22,4 @@ This documentation uses a set of codes to assign pages to a certain topic. These
 |`dev:`|Extension Development|
 |`cnt:`|Contributing|
 |`fix:`|Fixes|
-|`faq:`|Frequently Asked Questions|
 |`spl:`|Special|
