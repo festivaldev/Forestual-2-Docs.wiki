@@ -42,7 +42,7 @@ Converts this event into a string eligable to be sent from the server.
 string ToServer()
 ```
 Converts this event into a string eligable to be sent from a client.  
->Note: The Result of these functions might be the same but the way it is created is different.  
+>Note: The result of these functions might be the same but the way it is created is different.  
 >Calling `ToClient()` in a client instance will fail and vice-versa `ToServer()` fails when called in a server instance.  
 
 ***
