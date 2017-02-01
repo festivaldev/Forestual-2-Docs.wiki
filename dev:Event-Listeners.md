@@ -1,4 +1,5 @@
-### Event Listeners `F2Core.Extension.EventListener`
+### Event Listeners
+##### `F2Core.Extension.EventListener`
 Event Listeners are used to react on specific [[events|dev:Event]] fired by the server or the client.
 ***
 #### Construction
