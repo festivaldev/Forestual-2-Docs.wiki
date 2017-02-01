@@ -1,4 +1,4 @@
-#### Forestual 2 and all it's components are made by FΞSTIVΛL
+__Forestual 2 and all it's components are made by FΞSTIVΛL__  
 <a href="https://github.com/festivaldev/Forestual-2-Core">F2 Core</a> | 
 <a href="https://github.com/festivaldev/Forestual-2">F2 Client</a> | 
 <a href="https://github.com/festivaldev/Forestual-2-Server">F2 Server</a> | 
