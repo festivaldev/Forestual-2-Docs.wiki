@@ -2,6 +2,7 @@
 #### Guides
 * [[Creating a new Extension|dev:Creating a new Extension]]
 * [[Basic Extension Structure|dev:Basic Extension Structure]]
+* [[Command Handling|dev:Command Handling]]
 
 ***
 #### Types
