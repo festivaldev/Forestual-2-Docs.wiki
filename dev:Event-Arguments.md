@@ -43,4 +43,43 @@ string ToServer()
 ```
 Converts this event into a string eligable to be sent from a client.  
 >Note: The Result of these functions might be the same but the way it is created is different.  
->Calling `ToClient()` in a client instance will fail and vice-versa `ToServer()` fails when called in a server instance.
+>Calling `ToClient()` in a client instance will fail and vice-versa `ToServer()` fails when called in a server instance.  
+
+***
+#### Examples
+The following example creates an event called `ml.festival.demo.request` after entering `/demo <id>` in the console which gets sent to the specified client.  
+When the client receives the event, an event called `ml.festival.demo.answer` containing the current time is sent back and the time is printed to the server console.
+```csharp
+public void OnEnable() {
+    RegisterServerListener(new OnConsoleInputReceived(ConsoleInputReceived), Event.ConsoleInputReceived);
+    RegisterServerListener(new OnServerDynamicEvent(ServerDynamicEvent), Event.Dynamic);
+    RegisterClientListener(new OnClientDynamicEvent(ClientDynamicEvent), Event.Dynamic);
+}
+
+public delegate void OnConsoleInputReceived(string input);
+
+public void ConsoleInputReceived(string input) {
+    if (input.StartsWith("/demo ") {
+        var Id = input.Remove(0, 6);
+        var Packet = new EventArguments("ml.festival.demo.request");
+        ExtensionPool.Server.SendPacketTo(Id, Packet.ToClient());
+    }
+}
+
+public delegate void OnClientDynamicEvent(EventArguments e);
+
+public void ClientDynamicEvent(EventArguments e) {
+    if (e.EventHandler == "ml.festival.demo.request") {
+        var Packet = new EventArguments("ml.festival.demo.answer", "", DateTime.Now.ToShortTimeString());
+        ExtensionPool.Client.SendPacketToServer(Packet.ToServer());
+    }
+}
+
+public delegate void OnServerDynamicEvent(EventArguments e);
+
+public void ServerDynamicEvent(EventArguments e) {
+    if (e.EventHandler == "ml.festival.demo.answer") {
+        ExtensionPool.Server.PrintToConsole($"The client {e.EndpointId} received the event at {e.Parameters[0]}.", Color.Black);
+    }
+}
+```
