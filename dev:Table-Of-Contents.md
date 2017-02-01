@@ -6,4 +6,5 @@
 ***
 #### Types
 * [[Events|dev:Event]]
+* [[Event Arguments/Dynamic Events|dev:Event Arguments]]
 * [[Event Listeners|dev:Event Listeners]]
