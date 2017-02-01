@@ -1,2 +1,7 @@
-<table><tr><th colspan=3>Forestual 2 Components</th><th colspan=3>More</th></tr>
-<tr><td><a href="https://github.com/festivaldev/Forestual-2-Core">F2 Core</a></td><td><a href="https://github.com/festivaldev/Forestual-2">F2 Client</a></td><td><a href="https://github.com/festivaldev/Forestual-2-Server">F2 Server</a><td><a href="https://festival.ml">FΞSTIVΛL</a></td><td><a href="https://github.com/vainamov">Väinämö Łūmikērø</a></td><td><a href="https://twitter.com/vainamov">@vainamov</a></td></tr></table>
+#### Forestual 2 and all it's components are made by FΞSTIVΛL
+<a href="https://github.com/festivaldev/Forestual-2-Core">F2 Core</a> | 
+<a href="https://github.com/festivaldev/Forestual-2">F2 Client</a> | 
+<a href="https://github.com/festivaldev/Forestual-2-Server">F2 Server</a> | 
+<a href="https://festival.ml">FΞSTIVΛL</a> | 
+<a href="https://github.com/vainamov">Väinämö Łūmikērø</a> | 
+<a href="https://twitter.com/vainamov">@vainamov</a>
