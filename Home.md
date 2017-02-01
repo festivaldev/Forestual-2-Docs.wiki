@@ -1,6 +1,8 @@
 ### Welcome to the official Forestual 2 documentation.
 The purpose of this documentation is to help you getting started with Forestual 2 and support you developing your own extensions.
 ***
+#### Please beware that as of now (February 1st, 2017) this documentation is only around 5% complete.
+***
 #### Topics
 Each topic has it's own table of contents. Use these links to jump to a topic.  
 
