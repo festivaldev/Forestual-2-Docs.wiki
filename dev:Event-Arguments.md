@@ -50,6 +50,8 @@ Converts this event into a string eligable to be sent from a client.
 The following example creates an event called `ml.festival.demo.request` after entering `/demo <id>` in the console which gets sent to the specified client.  
 When the client receives the event, an event called `ml.festival.demo.answer` containing the current time is sent back and the time is printed to the server console.
 ```csharp
+[...]
+
 public void OnEnable() {
     RegisterServerListener(new OnConsoleInputReceived(ConsoleInputReceived), Event.ConsoleInputReceived);
     RegisterServerListener(new OnServerDynamicEvent(ServerDynamicEvent), Event.Dynamic);
