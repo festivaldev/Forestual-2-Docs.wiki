@@ -85,4 +85,4 @@ public void ServerDynamicEvent(EventArguments e) {
     }
 }
 ```
->The example is using `CommandParser.IsMatch()` to check the command. See [[Parsing Commands|Parsing Commands]] why this is useful.
+>The example is using `CommandParser.IsMatch()` to check the command. See [[Parsing Commands|dev:Parsing Commands]] why this is useful.
