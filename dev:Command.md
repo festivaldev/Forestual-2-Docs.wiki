@@ -1,6 +1,6 @@
 ## Command
 ##### `F2Core.Command.Command`
-Provides functions to validate and parse commands.
+Provides functions to validate and parse commands. See [[Command Handling|dev:Command Handling]] for further information.
 ***
 ### Construction
 ```
