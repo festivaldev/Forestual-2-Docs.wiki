@@ -1,56 +1,80 @@
-### Command Handling (Validating)
-There are three types of __commands__ in Forestual 2 - _primary commands_, _secondary commands_ and _tertiary commands_.  
-> The examples use `content` (a string containing the input) and `this` (the extension parsing the command).
+### Command Types
+There are three types of commands in Forestual 2 - _primary commands_, _secondary commands_ and _tertiary commands_.  
 
-***
-#### Primary Commands
-Primary commands are commands without parameters like `/disconnect` or `/extensions`.  
-The default way to validate these commands is:
-```csharp
-var IsCommand = content == "/command";
-```
-Forestual 2 recommends validating these commands like this:
-```csharp
-var IsCommand = CommandParser.IsMatch(content, "command", this);
-```
-***
-#### Secondary Commands
-Secondary commands are commands with optional parameters like `/join [channel]` or `/ping [id]`.
-The default way to validate these commands is:
-```csharp
-var IsCommand = content.StartsWith("/command");
-```
-Forestual 2 recommends validating these commands like this:
-```csharp
-var IsCommand = CommandParser.IsMatch(content, "command( .+)?", this);
-```
-***
-#### Tertiary Commands
-Tertiary commands are commands with required (and optional) parameters like `/kick <id>` oder `/bann <id> [reason]`.
-The default way to validate these commands is:
-```csharp
-var IsCommand = content.StartsWith("/command ");
-```
-Forestual 2 recommends validating these commands like this:
-```csharp
-var IsCommand = CommandParser.IsMatch(content, "command( .+)+", this);
-```
-***
-#### Why is Forestual 2 recommending this?
-The answer to this question is simple: __Validating commands using the `CommandParser` is more strict__.
-
-|Command Type|Valid Command|Validated Commands (default)|Validated Commands (CommandParser)|
+|Type|Description|Example|Restrictions|
 |---|---|---|---|
-|Primary|`/shutdown`|`/shutdown`|`/shutdown`|
-|Secondary|`/sh [user]`|`/shutdown`, `/sh`, `/sh [user]`, `/showprofile`, etc.|`/sh`, `/sh [user]`|
-|Tertiary|`/showProfile <user>`|`/showProfile <user>`, `/showProfile `|`/showprofile <user>`, `/showProfile <user>`|
+|Primary|Command without parameters.|`/version`,<br/>`/shutdown`|May only consist of letters (a-zA-Z), numbers (0-9) and `-`.|
+|Secondary|Command with optional parameters.|`/ping [account]`,<br/>`/motd [content]`|_Same as for Primary applies._|
+|Tertiary|Command with required (and optional) parameters.|`/join <channel>`,<br/>`/bann <account> <duration> [reason]`|_Same as for Secondary applies plus_ <br/>optional parameters must be at the end<br/>and may not be followed by required parameters.| 
+> Try not to use more than 1 string parameter (with spaces allowed) at the moment. This will presumably crash the system.  
 
-The table above underlines the problem with using the default way. Especially when validating secondary commands the default way accepts way more commands than it should leading to parsing errors and unintendend exceptions. The `CommandParser` is more strict while being more flexible (paradoxical) as it validates only the correct commands while even ignoring cases (if specified).  
-
-> The `CommandParser` uses Regex to validate commands. The above examples could be specified even more by restricting the number of parameters etc.  
-> Notice that the `CommandParser` pattern does not contain the leading slash `/`. That's because other "command defining chars" can be specified as an optional parameter.  
-
-But there are even more benefits. For example when two or more extensions use the same command, the `CommandParser` can still validate the intended command when prefixing it with the LNP (last namespace part) without additional effort by the developer. For example `/start` would be validated by both extension, `/perftest:start` only by the extension _perftest_.
 ***
-### Command Handling (Parsing)
-For the time being, Forestual 2 doesn't include methods to _parse_ commands. It can only _validate_ commands so far. To parse commands please refer to functions like `string.Split()` or `string.Remove()` while we're [solving this issue (Core/#1)](https://github.com/festivaldev/Forestual-2-Core/issues/1).
+### Defining a Command
+> `this` refers to the extension handling the commands.  
+
+```csharp
+// Creating the commands
+var Shutdown = new Command("shutdown", this);
+var Motd = new Command("motd", this);
+var Bann = new Command("bann", this);
+
+// When setting Command.IgnoreCase to false, no case sensitive matching will be done.
+
+// Applying parameters
+Motd.AddParameter<string>("content", 0, ParameterType.Optional);
+
+Bann.AddParameter<string>("account", 0, ParameterType.Required);
+Bann.AddParameter<int>("duration", 1, ParameterType.Required);
+Bann.AddParameter<string>("reason", 2, ParameterType.Optional);
+```
+
+***
+### Validating a Command
+```csharp
+bool Valid;
+
+// This may seem futile as the string equality operator (==) should work fine, but it's not. See "Why is this useful?" below.
+Valid = Shutdown.Validate("/shutdown 5"); // false, because shutdown doesn't accept parameters.
+Valid = Shutdown.Validate("/shutdown"); // true
+
+Valid = Motd.Validate("/motd"); // true, because the content parameter is optional.
+Valid = Motd.Validate("/motd Welcome"); // true
+
+Valid = Bann.Validate("/bann vainamo"); // false, because bann requires a duration.
+Valid = Bann.Validate("/bann vainamo foo"); // true, because Validate() does not check the parameter types.
+Valid = Bann.Validate("/bann vainamo 7 <Some Reason Here>"); // true
+```
+
+***
+### Parsing a Command
+```csharp
+string Content = "/bann vainamo 7 <Some Reason Here>"; // Demo purpose. Obviously you would not set the content yourself.
+
+// Extra validation because Parse() does validate the command but returns the default value if the validation fails.
+if (Bann.Validate(Content)) {
+    try {
+        var Target = Bann.Parse<string>(Content, "account");
+        var Duration = Bann.Parse<int>(Content, "duration");
+        var Reason = Bann.Parse<string>(Content, "reason");
+    
+        // Do stuff
+    } catch {
+        /*
+        A FormatException is thrown, when the parameter value in content
+        does not match the type. For example a "foo" when an int is required.
+        An InvalidCastException is thrown, when the T type in Parse<T> does
+        not match the parameter type. For example Parse<string>(content, "duration").
+        */
+    }
+}
+```
+
+***
+### Why is this useful?
+* __Fallback Mechanism__  
+    The system uses a fallback mechanism to solve what we call _conflicts_. Conflicts occur when two or more extensions use the same command, for example two games using `/start` to begin a new match. To distinguish between _conflicted commands_, the command systems allows prefixing each command with the extension namespace it belongs to. So `/race:start` is additionally valid in `ml.festival.race` but not in `ml.festival.quiz` (`/quiz:start`).  
+    This system even has a Fallback Fallback (...) Mechanism. In case the namespace of two extensions (using the same command) end in the same word (eg. `ml.festival.quiz` and `de.vainamo.quiz`), the commands could still be distinguished by adding `festival.` (or `vainamo.` respectively) to the prefix `quiz:`. In case this part is also the same, continue adding parts from the namespace until the conflict ends. __Note that the order of the namespace parts has to be preserved. `/ml.quiz:start` is not the same as `/ml.festival.quiz:start`!__
+* __Strict Validation__  
+    Validating a secondary command using `string.StartsWith("/command")` would also validate commands starting with `command` (for example `/commands`). Using Command.Validate() prevents this.
+* __Flexible Case Recognition__  
+    If `Command.IgnoreCase` is set to `true`, commands with different cases (`/cOMmand`, `/Command`, `/COMMAND`) would still be valid.
