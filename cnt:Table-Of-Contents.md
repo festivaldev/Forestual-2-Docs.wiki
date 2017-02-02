@@ -1,1 +1,1 @@
-### Table Of Contents (Contributing)
+## Table Of Contents (Contributing)
