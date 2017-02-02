@@ -7,13 +7,13 @@ Provides functions to validate and parse commands.
 Command(string name, string @namespace, string definer = "\\/")
 ```
 ```
-Command(string name, IExtension extension, string definer = "\\/")
+Command(string name, F2Core.Extension.IExtension extension, string definer = "\\/")
 ```
 * `string` __name__  
     The name of this command. Can only contain letters, numbers and `-`.
 * `string` __@namespace__  
     The namespace of the extension registering this command.
-* `IExtension` __extension__  
+* `F2Core.Extension.IExtension` __extension__  
     The extension registering this command.
 * `string` __definer__  
     Optional. Change if the command should not be invoked with a leading slash `/`.  
@@ -30,9 +30,9 @@ Command(string name, IExtension extension, string definer = "\\/")
 
 ***
 ### Methods
-#### void AddParameter\<T>(string, int, ParameterType)
+#### void AddParameter\<T>(string, int, F2Core.Command.ParameterType)
 ```
-void AddParameter<T>(string name, int index, ParameterType parameterType) where T : IConvertible
+void AddParameter<T>(string name, int index, F2Core.Command.ParameterType parameterType) where T : IConvertible
 ```
 Add a new parameter to the command.
 * `T` __\<T>__  
@@ -41,7 +41,7 @@ Add a new parameter to the command.
     The name of this parameter. Can only contain letters, numbers and `-`.
 * `int` __index__  
     Defines the order of this parameter. Needs to be distinct. Required parameters cannot follow optional parameters.
-* `ParameterType` __parameterType__  
+* `F2Core.Command.ParameterType` __parameterType__  
     Defines whether the parameter is `ParameterType.Optional` or `ParameterType.Required`.
 
 ***
