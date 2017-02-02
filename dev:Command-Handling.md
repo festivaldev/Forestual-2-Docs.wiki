@@ -19,8 +19,6 @@ var Shutdown = new Command("shutdown", this);
 var Motd = new Command("motd", this);
 var Bann = new Command("bann", this);
 
-// When setting Command.IgnoreCase to false, no case sensitive matching will be done.
-
 // Applying parameters
 Motd.AddParameter<string>("content", 0, ParameterType.Optional);
 
