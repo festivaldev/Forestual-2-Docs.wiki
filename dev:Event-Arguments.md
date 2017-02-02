@@ -1,8 +1,8 @@
-### Event Arguments (Dynamic Events)
+## Event Arguments (Dynamic Events)
 ##### `F2Core.EventArguments`
 Event Arguments are used to define dynamic [[events|dev:Event]] fired by extensions.
 ***
-#### Construction
+### Construction
 ```
 EventArguments(string handler)
 ```
@@ -20,7 +20,7 @@ EventArguments(string handler, string invoker, params object[] params)
     Parameters to be sent with this event.
 
 ***
-#### Properties
+### Properties
 * <s>`object` __CallbackReturn__</s>  
     Obsolete.
 * `string` __EndpointId__  
@@ -33,11 +33,15 @@ EventArguments(string handler, string invoker, params object[] params)
     Parameters sent with this event.
 
 ***
-#### Methods
+### Methods
+#### string ToClient()
 ```
 string ToClient()
 ```
 Converts this event into a string eligable to be sent from the server.
+
+***
+#### string ToServer()
 ```
 string ToServer()
 ```
@@ -46,7 +50,7 @@ Converts this event into a string eligable to be sent from a client.
 >Calling `ToClient()` in a client instance will fail and vice-versa `ToServer()` fails when called in a server instance.  
 
 ***
-#### Examples
+### Examples
 The following example creates an event called `ml.festival.demo.request` after entering `/demo <id>` in the console which gets sent to the specified client.  
 When the client receives the event, an event called `ml.festival.demo.answer` containing the current time is sent back and the time is printed to the server console.
 ```csharp
