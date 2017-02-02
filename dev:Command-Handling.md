@@ -1,5 +1,5 @@
 ### Command Types
-There are three types of commands in Forestual 2 - _primary commands_, _secondary commands_ and _tertiary commands_.  
+There are three types of [[commands|dev:Command]] in Forestual 2 - _primary commands_, _secondary commands_ and _tertiary commands_.  
 
 |Type|Description|Example|Restrictions|
 |---|---|---|---|
