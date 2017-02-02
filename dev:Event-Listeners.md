@@ -1,8 +1,8 @@
-### Event Listeners
+## Event Listeners
 ##### `F2Core.Extension.Listener`
 Event Listeners are used to react on specific [[events|dev:Event]] fired by the server or the client.
 ***
-#### Construction
+### Construction
 ```
 Listener(F2Core.Event e, System.Delegate @delegate, string @namespace)
 ```
@@ -14,7 +14,7 @@ Listener(F2Core.Event e, System.Delegate @delegate, string @namespace)
     Should be the namespace of the extension registering the listener.
 
 ***
-#### Properties
+### Properties
 * `F2Core.Event` __Event__  
     The event the listener is waiting for.
 * `System.Delegate` __Delegate__  
