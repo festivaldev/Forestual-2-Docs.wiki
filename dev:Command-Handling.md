@@ -7,6 +7,7 @@ There are three types of [[commands|dev:Command]] in Forestual 2 - _primary comm
 |Secondary|Command with optional parameters.|`/ping [account]`,<br/>`/motd [content]`|_Same as for Primary applies._|
 |Tertiary|Command with required (and optional) parameters.|`/join <channel>`,<br/>`/bann <account> <duration> [reason]`|_Same as for Secondary applies plus_ <br/>optional parameters must be at the end<br/>and may not be followed by required parameters.| 
 > Try not to use more than 1 string parameter (with spaces allowed) at the moment. This will presumably crash the system.  
+> However, we're working on a solution for [this problem (Core/#2)](https://github.com/festivaldev/Forestual-2-Core/issues/2).
 
 ***
 ### Defining a Command
