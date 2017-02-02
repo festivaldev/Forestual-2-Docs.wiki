@@ -1,8 +1,8 @@
-### Event
+## Event
 ##### `F2Core.Event`
 Events are fired by the server or the client when a specific action happened. Events are handled by [[Event Listeners|dev:Event Listeners]].
 ***
-#### Values
+### Values
 * __Event.ChannelClosed__  
     Fired when a channel gets closed.
 * __Event.ChannelCreated__  
@@ -37,7 +37,7 @@ Events are fired by the server or the client when a specific action happened. Ev
     Fired when the server stopped.
 
 ***
-#### Delegate Parameters
+### Delegate Parameters
 Events contain additional information about what has happened. This information is submitted to the extension via parameters to the delegate.  
 In order for your event handler to work correctly, your delegate signature __has to be correct__.
 
