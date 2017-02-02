@@ -1,4 +1,4 @@
-### Basic Extension Structure
+## Basic Extension Structure
 This template contains all __necessary__ properties and functions of an extension. However, it might not be always up to date. Explanations to the components are commented below.
 
 ```csharp
